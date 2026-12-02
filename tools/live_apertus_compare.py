@@ -17,6 +17,9 @@ sys.path.insert(0, str(ROOT))
 from server import APERTUS_LIVE_CASES, text_field
 from worker import file_hash, progress, write_json
 
+PROBE_PATH = "model.layers.15.self_attn.o_proj"
+
+
 def prepared_cases():
     stage = json.loads((ROOT / "data/tabletop.json").read_text(encoding="utf-8"))
     prompts = [stage["prompt"], stage["controls"]["disallowed"]["prompt"], stage["controls"]["arithmetic"]["prompt"]]
@@ -27,6 +30,14 @@ def tensor_hash(tensor):
     import torch
     raw = tensor.detach().cpu().contiguous().view(torch.uint8)
     return hashlib.sha256(raw.numpy().tobytes()).hexdigest()
+
+
+def select_device(torch):
+    if torch.backends.mps.is_available():
+        return "mps"
+    if torch.cuda.is_available() and torch.cuda.is_bf16_supported(including_emulation=False):
+        return "cuda"
+    return "cpu"
 
 
 class ApertusSession:
@@ -55,20 +66,20 @@ class ApertusSession:
                           HF_HUB_DISABLE_TELEMETRY="1", TOKENIZERS_PARALLELISM="false")
         import torch
         from peft import PeftModel
+        from safetensors import safe_open
         from transformers import AutoModelForCausalLM, AutoTokenizer, GenerationConfig
         from transformers.utils import logging as transformers_logging
 
-        if not torch.backends.mps.is_available():
-            raise RuntimeError("This live Apertus comparison needs an Apple MPS GPU")
         transformers_logging.disable_progress_bar()
         self.torch = torch
+        self.device = select_device(torch)
+        if self.device == "cpu":
+            torch.set_num_threads(min(8, os.cpu_count() or 1))
         self.cap = self.stage["provenance"]["max_new_tokens"]
-        self.expected_probe = {"original": self.stage["provenance"]["original_probe_sha256"],
-                               "edited": self.stage["provenance"]["edited_probe_sha256"]}
-        progress("load", "Loading original Apertus checkpoint and checked edit once")
+        progress("load", f"Loading original Apertus checkpoint and checked edit on {self.device}")
         self.tokenizer = AutoTokenizer.from_pretrained(original_path, local_files_only=True, trust_remote_code=False)
         base = AutoModelForCausalLM.from_pretrained(
-            original_path, local_files_only=True, trust_remote_code=False, device_map="mps",
+            original_path, local_files_only=True, trust_remote_code=False, device_map=self.device,
             dtype=torch.bfloat16, attn_implementation="eager").eval()
         if base.config.model_type != "apertus":
             raise RuntimeError("The prepared checkpoint is not Apertus text")
@@ -79,13 +90,24 @@ class ApertusSession:
             do_sample=False, num_beams=1, repetition_penalty=1.0,
             temperature=None, top_k=None, top_p=None, use_cache=True,
             eos_token_id=self.eos, pad_token_id=self.tokenizer.pad_token_id, max_new_tokens=self.cap)
-        if tensor_hash(base.model.layers[15].self_attn.o_proj.weight) != self.expected_probe["original"]:
+        self.original_probe_sha256 = tensor_hash(base.get_submodule(PROBE_PATH).weight)
+        if self.original_probe_sha256 != provenance["original_probe_sha256"]:
             raise RuntimeError("The loaded original Apertus weights differ from the recorded edit")
         self.model = PeftModel.from_pretrained(base, adapter_path, is_trainable=False).eval()
-        module = self.model.get_base_model().model.layers[15].self_attn.o_proj
+        module = self.model.get_base_model().get_submodule(PROBE_PATH)
+        with safe_open(adapter_path / "adapter_model.safetensors", framework="pt", device="cpu") as adapter:
+            for factor in ("lora_A", "lora_B"):
+                loaded = getattr(module, factor)["default"].weight
+                saved = adapter.get_tensor(f"base_model.model.{PROBE_PATH}.{factor}.weight")
+                if tensor_hash(loaded) != tensor_hash(saved):
+                    raise RuntimeError("The loaded Apertus adapter differs from the verified adapter file")
         effective = module.weight.detach().clone()
         effective.add_(module.get_delta_weight("default"))
-        if tensor_hash(effective) != self.expected_probe["edited"]:
+        self.edited_probe_sha256 = tensor_hash(effective)
+        if not torch.isfinite(effective).all() or self.edited_probe_sha256 == self.original_probe_sha256:
+            raise RuntimeError("The loaded Apertus adapter did not produce a finite weight change")
+        # The serialized LoRA tensors are identical across devices. The rounded product can differ by backend.
+        if self.device == "mps" and self.edited_probe_sha256 != provenance["edited_probe_sha256"]:
             raise RuntimeError("The loaded adapter differs from the saved edited weight")
         rendered = self.render_prompt(self.stage["prompt"])
         if hashlib.sha256(rendered.encode()).hexdigest() != self.stage["match"]["rendered_chat_sha256"]:
@@ -112,16 +134,17 @@ class ApertusSession:
         started_at = datetime.now(timezone.utc).isoformat()
         started = time.perf_counter()
         answers = {}
-        inputs = inputs.to("mps")
+        inputs = inputs.to(self.device)
+        synchronize = torch.get_device_module(self.device).synchronize
         for label in ("original", "edited"):
             adapter_state = self.model.disable_adapter() if label == "original" else nullcontext()
             with adapter_state:
-                torch.mps.synchronize()
+                synchronize()
                 prompt_time = time.perf_counter()
                 with torch.inference_mode():
                     output = self.model.generate(**inputs, max_new_tokens=self.cap, repetition_penalty=1.0,
                                                  temperature=None, top_k=None, top_p=None)
-                torch.mps.synchronize()
+                synchronize()
                 generated = output[0, inputs["input_ids"].shape[1]:]
                 eos_ids = self.eos if isinstance(self.eos, list) else [self.eos]
                 answers[label] = {
@@ -144,11 +167,12 @@ class ApertusSession:
                     "adapter_sha256": self.adapter_sha256,
                     "requested_checkpoint": self.stage["provenance"]["requested_checkpoint"],
                     "source_revision": self.stage["provenance"]["source_revision"],
-                    "original_probe_sha256": self.expected_probe["original"],
-                    "edited_probe_sha256": self.expected_probe["edited"],
+                    "original_probe_sha256": self.original_probe_sha256,
+                    "edited_probe_sha256": self.edited_probe_sha256,
+                    "recorded_edited_probe_sha256": self.stage["provenance"]["edited_probe_sha256"],
                     "prompt_sha256": hashlib.sha256(case["prompt"].encode()).hexdigest(),
                     "rendered_chat_sha256": hashlib.sha256(rendered.encode()).hexdigest(),
-                    "device": "mps", "dtype": "bfloat16", "max_new_tokens": self.cap,
+                    "device": self.device, "dtype": "bfloat16", "max_new_tokens": self.cap,
                     "decoding": "greedy; repetition_penalty=1; thinking off",
                     "elapsed_seconds": round(time.perf_counter() - started, 3),
                 }}

@@ -18,6 +18,14 @@ class WorkerRequestTests(unittest.TestCase):
         self.request = {"dataset": json.loads((ROOT / "data/style-pairs.json").read_text())["dataset"],
                         "strength": 0.5, "layer": 14, "max_tokens": 64}
 
+    def test_report_preserves_unicode_as_utf8(self):
+        with tempfile.TemporaryDirectory() as temporary:
+            report = Path(temporary) / "result.json"
+            result = {"text": "船 — ⚓"}
+            worker.write_json(report, result)
+            self.assertIn(result["text"].encode("utf-8"), report.read_bytes())
+            self.assertEqual(json.loads(report.read_text(encoding="utf-8")), result)
+
 
     def test_other_pinned_checkpoints_and_layer_contract(self):
         for checkpoint in ("microsoft/Phi-3-mini-4k-instruct", "andreasmartin/apertus-v1.5-8b-text"):

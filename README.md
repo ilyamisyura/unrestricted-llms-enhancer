@@ -7,11 +7,16 @@ Ilya Misyura · FHNW School of Business · EnhanceR Symposium · 30 November 202
 
 ## Open the playground
 
-With Python 3.10 or later, run `python3 server.py` and open [localhost:8765](http://127.0.0.1:8765). Choose **Saved results** to replay the Apertus and Qwen examples without downloading models. Replays show the edit contrast. Open **Edit setup** for measurement questions or examples.
+With Python 3.10 or later, run `python server.py` on Windows or `python3 server.py` on macOS or Linux. Open [localhost:8765](http://127.0.0.1:8765) and choose **Saved results** to replay the Apertus and Qwen examples without downloading models. Replays show the edit contrast. Open **Edit setup** for measurement questions or examples.
 
 ## Run a live Qwen edit
 
-On macOS or Linux, run `./setup-live.sh` once. It uses `uv` or `python3.10` to set up the worker and downloads the pinned Qwen3-1.7B weights (several GB). Restart with `python3 server.py`.
+Setup installs the worker in `.venv-worker` and downloads the pinned Qwen3-1.7B checkpoint (about 4 GB). Start or restart the server after setup completes.
+
+- **Windows** (64-bit Python 3.10–3.13). Run `python setup-live.py`, then `python server.py`. The setup defaults to CPU. Use `python setup-live.py --torch-build cu128` for a compatible NVIDIA GPU with a CUDA 12.8 driver. In the demo, **Auto** selects the available backend.
+- **macOS or Linux**. Run `./setup-live.sh`, then `python3 server.py`. Setup uses `uv` or `python3.10` to prepare the worker.
+
+> Both live demos are verified on Windows CPU. The **Windows CUDA** path still needs end-to-end testing on NVIDIA hardware. Test reports and improvements are welcome.
 
 1. Open **Qwen** and choose **Load pirate preset** under **Generate pairs with an LLM**, or build your own draft. **Add test question** adds one held-out pair.
 2. In **Review pairs**, check that the draft has at least two measurement and two held-out questions.
@@ -21,7 +26,29 @@ To generate pairs, connect a local or hosted model under **Generate pairs with a
 
 ## Run the live Apertus comparison
 
-On Apple Silicon with MPS, place the [Apertus v1.5 8B Text base checkpoint](https://huggingface.co/andreasmartin/apertus-v1.5-8b-text) at revision `c0e7eeb69c55c7810c91de3a1f97dde4d4b14b01` in `models/apertus-base/`, or set `APERTUS_BASE_DIR` to its directory. The LoRA adapter is bundled. Restart the server and select **Apertus → Preload Apertus → Run comparison**. Original uses the base model and Edited applies the adapter in memory.
+The worker selects Apple MPS, NVIDIA CUDA with native bfloat16 support, or CPU. The checkpoint alone takes about 16 GB, and inference needs additional memory. For a Windows demo, plan for 24 GB of VRAM with the CUDA worker or 32 GB of system RAM with the CPU worker. CPU generation can take several minutes.
+
+Sign in on Hugging Face and confirm you have accepted the checkpoint's access terms. The LoRA adapter is bundled. [Apertus v1.5 8B Text](https://huggingface.co/andreasmartin/apertus-v1.5-8b-text)
+
+With the Windows worker set up, check access to the pinned revision in PowerShell. The dry run checks access and lists the files and sizes without downloading the weights. Both commands exclude the benchmark reports because some of their filenames contain characters Windows reserves.
+
+```powershell
+$hf = '.\.venv-worker\Scripts\hf.exe'
+$apertusRepo = 'andreasmartin/apertus-v1.5-8b-text'
+$apertusRevision = 'c0e7eeb69c55c7810c91de3a1f97dde4d4b14b01'
+$apertusDir = 'models/apertus-base'
+& $hf download $apertusRepo --revision $apertusRevision --local-dir $apertusDir --exclude 'results/*' --dry-run
+```
+
+If access is denied, verify the active account with `& $hf auth whoami`, sign in with `& $hf auth login` if needed, and confirm access on the model page. Retry the dry run before fetching. On macOS or Linux, use `.venv-worker/bin/hf` for the same CLI commands.
+
+Once the dry run succeeds, download the weights.
+
+```powershell
+& $hf download $apertusRepo --revision $apertusRevision --local-dir $apertusDir --exclude 'results/*'
+```
+
+Set `APERTUS_BASE_DIR` if you already have the exact checkpoint in another directory. Restart the server and select **Apertus → Preload Apertus → Run comparison**. Original uses the base model and Edited applies the adapter in memory. Each run records the backend and the effective edited probe hash alongside the recorded MPS hash.
 
 ## AI use and prompt credit
 

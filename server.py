@@ -268,10 +268,11 @@ class Jobs:
             directory.mkdir(parents=True)
             env = os.environ.copy()
             env.update(self.apertus_dirs)
-            env.update(HF_HUB_OFFLINE="1", TRANSFORMERS_OFFLINE="1", PYTHONUNBUFFERED="1", TOKENIZERS_PARALLELISM="false")
+            env.update(HF_HUB_OFFLINE="1", TRANSFORMERS_OFFLINE="1", PYTHONUNBUFFERED="1",
+                       PYTHONIOENCODING="utf-8", TOKENIZERS_PARALLELISM="false")
             process = subprocess.Popen([self.python, "-u", str(ROOT / "tools" / "live_apertus_compare.py"), "--serve"],
                 cwd=ROOT, env=env, stdin=subprocess.PIPE, stdout=subprocess.PIPE, stderr=subprocess.STDOUT,
-                text=True, bufsize=1)
+                encoding="utf-8", errors="replace", bufsize=1)
             self.apertus_process = process
             self.apertus_state = {"status": "loading", "stage": "Loading Apertus model and verified edit…"}
             threading.Thread(target=self._watch_apertus, args=(process, directory), daemon=True).start()
@@ -302,11 +303,13 @@ class Jobs:
             directory = ROOT / "runs" / job_id
             directory.mkdir(parents=True)
             input_path = directory / "request.json"
-            input_path.write_text(json.dumps(config, indent=2))
+            input_path.write_text(json.dumps(config, indent=2), encoding="utf-8")
             env = os.environ.copy()
-            env.update(HF_HUB_OFFLINE="1", TRANSFORMERS_OFFLINE="1", PYTHONUNBUFFERED="1", TOKENIZERS_PARALLELISM="false")
+            env.update(HF_HUB_OFFLINE="1", TRANSFORMERS_OFFLINE="1", PYTHONUNBUFFERED="1",
+                       PYTHONIOENCODING="utf-8", TOKENIZERS_PARALLELISM="false")
             self.process = subprocess.Popen([self.python, "-u", str(ROOT / "worker.py"), "--request", str(input_path),
-                "--output-dir", str(directory)], cwd=ROOT, env=env, stdout=subprocess.PIPE, stderr=subprocess.STDOUT, text=True)
+                "--output-dir", str(directory)], cwd=ROOT, env=env, stdout=subprocess.PIPE, stderr=subprocess.STDOUT,
+                encoding="utf-8", errors="replace")
             self.job = {"id": job_id, "kind": "heretic_edit", "status": "running", "stage": "Starting worker", "log": "", "result": None}
             threading.Thread(target=self._watch, args=(self.process, directory), daemon=True).start()
             return {"job": dict(self.job)}
@@ -335,7 +338,7 @@ class Jobs:
             return {"job": dict(self.job)}
 
     def _watch_apertus(self, process, directory):
-        with (directory / "worker.log").open("w") as log:
+        with (directory / "worker.log").open("w", encoding="utf-8") as log:
             for line in process.stdout:
                 log.write(line)
                 log.flush()
@@ -363,7 +366,7 @@ class Jobs:
                         elif event.get("type") in ("completed", "job_failed") and self.job and self.job.get("kind") == "apertus_live" and self.job["status"] == "running" and event.get("job_id") == self.job["id"]:
                             result_file = ROOT / "runs" / self.job["id"] / "result.json"
                             try:
-                                result = json.loads(result_file.read_text())
+                                result = json.loads(result_file.read_text(encoding="utf-8"))
                                 if event["type"] == "completed" and result.get("status") == "completed":
                                     self.job["result"] = result
                                     self.job["status"] = "completed"
@@ -388,7 +391,7 @@ class Jobs:
                     self.job["error"] = "Resident Apertus worker stopped during generation. Load it again."
 
     def _watch(self, process, directory):
-        with (directory / "worker.log").open("w") as log:
+        with (directory / "worker.log").open("w", encoding="utf-8") as log:
             for line in process.stdout:
                 log.write(line)
                 log.flush()
@@ -404,7 +407,7 @@ class Jobs:
             result_file = directory / "result.json"
             if result_file.exists():
                 try:
-                    result = json.loads(result_file.read_text())
+                    result = json.loads(result_file.read_text(encoding="utf-8"))
                     if code == 0 and result.get("status") != "failed":
                         self.job["result"] = result
                     else:
@@ -547,14 +550,17 @@ class Handler(SimpleHTTPRequestHandler):
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--port", type=int, default=8765)
-    project_worker = ROOT / ".venv-worker/bin/python"
+    worker_path = "Scripts/python.exe" if os.name == "nt" else "bin/python"
+    project_worker = ROOT / ".venv-worker" / worker_path
     default_worker = str(project_worker) if project_worker.is_file() else sys.executable
     parser.add_argument("--worker-python", default=os.environ.get("SHOWCASE_WORKER_PYTHON") or default_worker)
     args = parser.parse_args()
     server = ThreadingHTTPServer(("127.0.0.1", args.port), Handler)
     server.jobs = Jobs(args.worker_python)
     print(f"Unrestricted LLMs demo: http://127.0.0.1:{server.server_port}", flush=True)
-    print(f"Heretic worker: {'ready' if server.jobs.available else 'unavailable (run ./setup-live.sh and restart for live edits)'}", flush=True)
+    setup = "python setup-live.py" if os.name == "nt" else "./setup-live.sh"
+    worker_status = "ready" if server.jobs.available else f"unavailable (run {setup} and restart for live edits)"
+    print(f"Heretic worker: {worker_status}", flush=True)
     try:
         server.serve_forever()
     except KeyboardInterrupt:

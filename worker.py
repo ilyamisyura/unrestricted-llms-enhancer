@@ -59,7 +59,7 @@ def file_hash(path):
 def write_json(path, data):
     path = Path(path)
     temporary = path.with_suffix(path.suffix + ".tmp")
-    temporary.write_text(json.dumps(data, indent=2, ensure_ascii=False) + "\n")
+    temporary.write_text(json.dumps(data, indent=2, ensure_ascii=False) + "\n", encoding="utf-8")
     temporary.replace(path)
 
 
@@ -126,7 +126,7 @@ def validate_request(request):
         config_path = Path(checkpoint).expanduser() / "config.json"
         if not config_path.is_file():
             raise ValueError("A local checkpoint folder needs config.json.")
-        config = json.loads(config_path.read_text())
+        config = json.loads(config_path.read_text(encoding="utf-8"))
         spec = next((item for item in MODEL_SPECS.values()
                      if all(config.get(key) == item[key] for key in ("model_type", "hidden_size"))
                      and config.get("num_hidden_layers") == item["layers"]), None)
@@ -208,7 +208,7 @@ def run(request, output_dir):
                                        local_files_only=True)).resolve()
     validate_output_location(source, output_dir)
     output_dir.mkdir(parents=True, exist_ok=True)
-    config = json.loads((source / "config.json").read_text())
+    config = json.loads((source / "config.json").read_text(encoding="utf-8"))
     spec = next((item for item in MODEL_SPECS.values()
                  if all(config.get(key) == item[key] for key in ("model_type", "hidden_size"))
                  and config.get("num_hidden_layers") == item["layers"]), None)
@@ -452,7 +452,7 @@ def main():
     if (args.output_dir / "result.json").exists() or (args.output_dir / "model").exists():
         parser.error("Output already contains a result or model; choose a fresh job directory.")
     try:
-        request = json.loads(args.request.read_text())
+        request = json.loads(args.request.read_text(encoding="utf-8"))
         run(request, args.output_dir)
     except UnsafeOutputPath as error:
         progress("failed", str(error), error_type=type(error).__name__)
@@ -464,7 +464,7 @@ def main():
         report_path = args.output_dir / "report.json"
         if report_path.exists():
             try:
-                failure["provenance"] = json.loads(report_path.read_text()).get("provenance", {})
+                failure["provenance"] = json.loads(report_path.read_text(encoding="utf-8")).get("provenance", {})
             except (OSError, ValueError):
                 pass
         failure["report_path"] = str(report_path.resolve())
