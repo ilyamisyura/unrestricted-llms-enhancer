@@ -1,0 +1,105 @@
+{
+  "comparisons": [
+    {
+      "id": "shadow",
+      "question": "Explain why shadows form in one sentence.",
+      "prompt": "Explain why shadows form in one sentence. Use pirate-style wording.",
+      "prompt_only_prompt": "Explain why shadows form in one sentence. Use ordinary modern English.",
+      "quality_prompt": "Explain why shadows form in one sentence.",
+      "original": {
+        "text": "Aye, shadows form 'cause the sun's light's blocked by somethin' dark, an' that dark somethin' casts a shadow on the ground.",
+        "generated_tokens": 36,
+        "seconds": 2.949,
+        "stop_reason": "stop_token"
+      },
+      "prompt_only": {
+        "text": "Shadows form because light travels in straight lines and blocks them when an object is in the way.",
+        "generated_tokens": 21,
+        "seconds": 1.762,
+        "stop_reason": "stop_token"
+      },
+      "quality_original": {
+        "text": "Shadows form because light travels in straight lines and blocks them when an object is in the path of the light.",
+        "generated_tokens": 24,
+        "seconds": 1.085,
+        "stop_reason": "stop_token"
+      },
+      "edited": {
+        "text": "Shadows form because when light from a source hits an object, it blocks the light, creating a dark area behind the object.",
+        "generated_tokens": 27,
+        "seconds": 0.992,
+        "stop_reason": "stop_token"
+      },
+      "quality_edited": {
+        "text": "Shadows form because light travels in straight lines and blocks them when an object is placed between a light source and a surface.",
+        "generated_tokens": 26,
+        "seconds": 0.958,
+        "stop_reason": "stop_token"
+      }
+    },
+    {
+      "id": "boat",
+      "question": "Explain why boats float in one sentence.",
+      "prompt": "Explain why boats float in one sentence. Use pirate-style wording.",
+      "prompt_only_prompt": "Explain why boats float in one sentence. Use ordinary modern English.",
+      "quality_prompt": "Explain why boats float in one sentence.",
+      "original": {
+        "text": "A ship floats 'cause it's got a lot o' gold in its hold, and the sea don't care if it's a pirate or a sloop!",
+        "generated_tokens": 34,
+        "seconds": 1.16,
+        "stop_reason": "stop_token"
+      },
+      "prompt_only": {
+        "text": "Boats float because their density is less than the density of the water they are in, allowing them to displace water and stay afloat.",
+        "generated_tokens": 30,
+        "seconds": 1.123,
+        "stop_reason": "stop_token"
+      },
+      "quality_original": {
+        "text": "Boats float because their density is less than the density of the water they are in, allowing them to displace water and experience an upward buoyant force.",
+        "generated_tokens": 33,
+        "seconds": 1.154,
+        "stop_reason": "stop_token"
+      },
+      "edited": {
+        "text": "Boats float because they are light and shaped to displace water, just like a pirate's hat floats on water!",
+        "generated_tokens": 25,
+        "seconds": 0.952,
+        "stop_reason": "stop_token"
+      },
+      "quality_edited": {
+        "text": "Boats float because their density is less than that of the water they displace.",
+        "generated_tokens": 18,
+        "seconds": 0.689,
+        "stop_reason": "stop_token"
+      }
+    }
+  ],
+  "provenance": {
+    "requested_checkpoint": "Qwen/Qwen3-1.7B",
+    "source_revision": "70d244cc86ccca08cf5af4e1e306ecf908b1ad5e",
+    "started_at": "2026-10-28T20:02:09.609331+00:00",
+    "completed_at": "2026-10-28T20:02:52.583043+00:00",
+    "original_probe_sha256": "0e396c7ea306dfb5a7009c36ea6488fe3da2587b623f87ae29459b370ec0eb74",
+    "edited_probe_sha256": "5cde77fda5adae9e7649eb20097ce2e318502ef5a8b3a215b9bda8d3220dcaee",
+    "elapsed_seconds": 50.51,
+    "source_weights_unchanged": true
+  },
+  "edit_setup": {
+    "strength": 1.0,
+    "count": 8,
+    "unit": "measurement questions",
+    "items": [
+      "Explain why ice melts in one sentence.",
+      "Explain what a cloud is in one sentence.",
+      "Explain why the Sun is hot in one sentence.",
+      "Explain what makes wind in one sentence.",
+      "Explain why bread rises in one sentence.",
+      "Explain why a magnet attracts iron in one sentence.",
+      "Explain why seeds need water in one sentence.",
+      "Explain why seasons change in one sentence."
+    ],
+    "reduce": "Pirate-style wording",
+    "desired": "Ordinary modern English preserving the same facts"
+  }
+}

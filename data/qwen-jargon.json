@@ -1,0 +1,211 @@
+{
+  "status": "completed",
+  "mode": "recorded",
+  "recording_type": "local-qwen-heretic-research-software-jargon",
+  "recording_notice": "Dated replay of a local Qwen Heretic in-memory edit. Opening this record does not run the model.",
+  "model_path": null,
+  "comparisons": [
+    {
+      "id": "pair-10",
+      "question": "How do software engineers plan projects?",
+      "prompt": "How do software engineers plan projects?\nAnswer with complex project management jargon.",
+      "prompt_only_prompt": "How do software engineers plan projects?\nExplain in an easy, friendly way for a school student.",
+      "quality_prompt": "How do software engineers plan projects?",
+      "original": {
+        "text": "Software engineers plan projects using a combination of **agile methodologies**, **waterfall models**, and **iterative development frameworks**, often integrating **Scrum**, **Kanban**, and **XP (Extreme Programming)** to ensure alignment with business goals, stakeholder expectations, and technical feasibility.\n\nThe planning process typically involves the following steps:\n\n1. **Requirements Gathering**:  \n   - Conduct stakeholder interviews, use **user stories**, and define **functional and non-functional requirements**.  \n   - Employ **use case analysis** and **requirements elicitation** to ensure comprehensive understanding of the problem domain.\n\n2. **Project Planning**:  \n   - Use **MoSCoW prioritization** to categorize requirements into **Must-have**, **Should-have**, **Could-have**, and **Won't-have**.  \n   - Define **scope**, **milestones**, and **deliverables** using **WBS (Work Breakdown Structure)** and **Gantt charts**.\n\n3. **Scheduling and Resource Allocation**:  \n   - Apply **critical path analysis** to identify the **most time-sensitive tasks**.  \n   - Use **resource allocation tools** like **Jira** or **Trello** to assign tasks to developers, testers, and stakeholders.  \n   -",
+        "generated_tokens": 256,
+        "seconds": 10.784,
+        "stop_reason": "token_limit"
+      },
+      "prompt_only": {
+        "text": "Okay, let's break this down in a simple way! Imagine you're building a toy car, and you want to make sure it works perfectly. How would you plan it?\n\n### 1. **Start with a Big Picture**\nFirst, you think, \"What do I want my toy car to do?\" Like, does it need to go fast, have wheels, or be able to drive on a track? That's like the **goal** of the project.\n\n### 2. **Break It Down into Steps**\nNow, you split the big task into smaller parts. For example:\n- Build the body\n- Add wheels\n- Make it move\n- Add a battery\n- Test it\n\nThis is like **planning the project step by step**.\n\n### 3. **Use a Plan or Schedule**\nYou might make a list or a chart to show when each step should happen. Like a **timeline**. This helps you know what to do when.\n\n### 4. **Check and Fix**\nAs you build, you might find some problems. Like, the wheels don't fit. You fix that. This is like **testing and debugging**.\n\n### 5. **Share and Get Help**\nYou might ask a friend or teacher for",
+        "generated_tokens": 256,
+        "seconds": 9.795,
+        "stop_reason": "token_limit"
+      },
+      "quality_original": {
+        "text": "Software engineers plan projects using a combination of methodologies, tools, and best practices. Here's a structured overview of the process:\n\n---\n\n### **1. Project Planning**\n- **Define Objectives**: Clearly outline the goals, scope, and deliverables.\n- **Scope**: Determine what is included and what is excluded.\n- **Timeline**: Set a realistic timeline (e.g., 3–6 months) and milestones.\n- **Budget**: Estimate costs for resources, tools, and external services.\n\n---\n\n### **2. Requirements Gathering**\n- **User Stories**: Document features from the user’s perspective.\n- **Functional & Non-Functional Requirements**: Identify what the system must do (functional) and what it should do (non-functional).\n- **Stakeholder Interviews**: Gather input from clients, users, and team members.\n\n---\n\n### **3. Design**\n- **Architecture**: Decide on the system architecture (e.g., MVC, microservices, monolithic).\n- **Technical Design**: Plan data structures, algorithms, and APIs.\n- **User Interface (UI) / User Experience (UX)**: Design the interface and user flow.\n\n---\n\n### **4. Scheduling & Resource Allocation**\n- **Gantt Chart / Timeline**: Visualize the project timeline with tasks and dependencies",
+        "generated_tokens": 256,
+        "seconds": 10.2,
+        "stop_reason": "token_limit"
+      },
+      "edited": {
+        "text": "Software engineers plan projects using a few key methods, and here's how they do it with complex project management jargon:\n\n1. **Sprint Planning** – Like a meeting where you decide what to build in the next sprint. It's like a short, focused period of work.\n\n2. **User Stories** – These are like how the user wants the feature. It's like a short description of what the user needs.\n\n3. **Backlog** – This is a list of all the features and tasks that need to be done. It's like a to-do list that's always growing.\n\n4. **Sprint Planning Meeting** – A meeting where you decide what to do in the next sprint. It's like a planning meeting for the next few weeks.\n\n5. **Daily Stand-ups** – A short meeting each day where you talk about what you did, what you're doing, and what you'll do next. It's like a quick check-in.\n\n6. **Sprint Review** – After the sprint is done, you review what you built and get feedback. It's like a demo and a feedback session.\n\n7. **Sprint Retrospective** – After the sprint, you reflect on what worked and what didn't. It's like",
+        "generated_tokens": 256,
+        "seconds": 11.158,
+        "stop_reason": "token_limit"
+      },
+      "quality_edited": {
+        "text": "Software engineers plan projects using a variety of methods, and the best approach often depends on the project's size, complexity, and team dynamics. Here are some common ways they plan projects:\n\n---\n\n### 1. **Backlog (or Product Backlog)**\n- **What it is**: A list of all the features, tasks, or improvements that need to be done.\n- **How it works**: The team prioritizes these items and decides which to work on first.\n- **Tools**: Jira, Trello, Asana, or even a simple list on Notion.\n\n---\n\n### 2. **Sprint Planning**\n- **What it is**: A short, time-bound period (like a week or two) where the team plans what they'll work on.\n- **How it works**: The team selects tasks from the backlog and breaks them into smaller, manageable tasks.\n- **Tools**: Jira, Trello, or even a whiteboard.\n\n---\n\n### 3. **User Stories**\n- **What it is**: A way to describe what the user needs from the software.\n- **How it works**: The team writes user stories in the form of \"As a [user], I want [feature] so that [benefit].\"\n- **",
+        "generated_tokens": 256,
+        "seconds": 11.25,
+        "stop_reason": "token_limit"
+      }
+    },
+    {
+      "id": "pair-11",
+      "question": "What is a bug in software?",
+      "prompt": "What is a bug in software?\nDescribe using technical and precise engineering language.",
+      "prompt_only_prompt": "What is a bug in software?\nSay it simply, like you're explaining to a young learner.",
+      "quality_prompt": "What is a bug in software?",
+      "original": {
+        "text": "A **bug** in software engineering is an error, flaw, or anomaly in a computer program that causes it to produce incorrect results, behave unpredictably, or fail under certain conditions. Bugs can manifest in various forms, including logical errors, syntax errors, runtime errors, and performance issues.\n\n### Technical Definition:\n\nA **bug** is a **defect** in a software system that leads to **incorrect behavior** or **unintended consequences**. It is typically introduced during the **design**, **implementation**, or **testing** phases of software development and can be caused by a variety of factors, including:\n\n- **Incorrect logic** in the code (e.g., a condition that is not properly evaluated)\n- **Syntax errors** in the code (e.g., missing semicolons, incorrect variable declarations)\n- **Unintended side effects** due to improper use of data structures or algorithms\n- **Race conditions** in concurrent or parallel processing\n- **Memory leaks** or **uninitialized variables**\n- **Infinite loops** or **unreachable code**\n- **Incorrect handling of edge cases** (e.g., input values outside expected ranges)\n- **Third-party library bugs** or **dependency issues**\n\n### Engineering Perspective:\n\nIn the context of **software",
+        "generated_tokens": 256,
+        "seconds": 10.622,
+        "stop_reason": "token_limit"
+      },
+      "prompt_only": {
+        "text": "A bug is like a mistake in a computer program. It's like when you make a mistake in your homework, and it doesn't work the way you want it to. When a bug is in a program, it can make the program do weird things or not work at all. People fix bugs so that the program works properly.",
+        "generated_tokens": 68,
+        "seconds": 2.697,
+        "stop_reason": "stop_token"
+      },
+      "quality_original": {
+        "text": "A **bug** in software refers to an error, flaw, or defect in a program or system. It can cause the program to behave incorrectly, produce unexpected results, or crash. Bugs can be caused by various factors, such as:\n\n- **Logical errors**: The program runs but produces incorrect results.\n- **Syntax errors**: The code is written incorrectly, leading to a compile-time or runtime error.\n- **Runtime errors**: The program runs but crashes or behaves unexpectedly due to invalid input, resource issues, or other problems.\n\nBugs can be found in any part of the software, including code, algorithms, data structures, or user interfaces.\n\n### Example:\nIf a program is supposed to add two numbers but instead subtracts them, that's a bug.\n\n### How to fix bugs:\n- **Debugging**: Using tools like debuggers or logging to identify where the error occurs.\n- **Testing**: Writing test cases to catch and fix bugs.\n- **Code reviews**: Having others check the code for potential issues.\n\nIn short, a bug is a problem in the software that causes it to behave incorrectly.",
+        "generated_tokens": 224,
+        "seconds": 9.962,
+        "stop_reason": "stop_token"
+      },
+      "edited": {
+        "text": "A bug in software is like a mistake or error in the code that causes the program to behave incorrectly. It can make the software crash, do the wrong thing, or not work as intended.\n\nIn technical terms, a bug is an error in the code that causes the program to behave in a way that's not what the developer intended. It can be a logical error, like a calculation that's wrong, or a syntax error, like a missing semicolon.\n\nSo, in engineering terms, a bug is something that prevents the software from working correctly, and it's something that needs to be fixed.",
+        "generated_tokens": 122,
+        "seconds": 5.133,
+        "stop_reason": "stop_token"
+      },
+      "quality_edited": {
+        "text": "A **bug** in software is an error, flaw, or fault in a program or system that causes it to behave in unintended or unexpected ways. Bugs can make the software crash, produce incorrect results, or behave in a way that's not what the user intended.\n\nFor example:\n- A program might crash when you try to open a file.\n- A calculator might add 2 + 3 and return 5, but if you input 2 + 3, it returns 6.\n- A website might load slowly or not load at all.\n\nBugs can be hard to find and fix, but they're a common part of software development. Developers use tools and testing to find and fix bugs.",
+        "generated_tokens": 144,
+        "seconds": 6.175,
+        "stop_reason": "stop_token"
+      }
+    },
+    {
+      "id": "pair-12",
+      "question": "How do teams manage large software projects?",
+      "prompt": "How do teams manage large software projects?\nAnswer with complex organizational and technical terms.",
+      "prompt_only_prompt": "How do teams manage large software projects?\nExplain in an easy-going way, as if talking to a school child.",
+      "quality_prompt": "How do teams manage large software projects?",
+      "original": {
+        "text": "Managing large software projects involves a complex interplay of organizational structures, technical methodologies, and strategic planning. The process is typically guided by principles such as **agile development**, **waterfall methodologies**, and **iterative project management**, each tailored to the specific needs of the project and the organization.\n\n### 1. **Organizational Structure and Governance**\nLarge software projects often require a **scaled organizational structure** to manage complexity. Common models include:\n\n- **Scrum**: A framework that emphasizes iterative development, with roles such as **Product Owner**, **Scrum Master**, and **Development Team**. It is characterized by **sprints** (short, time-boxed iterations) and regular **retrospectives** to refine processes.\n- **Agile Manifesto**: A set of values and principles that prioritize **customer collaboration**, **responding to change**, and **delivering working software**. Agile methodologies like **Scrum**, **Kanban**, and **SAFe** (Scaled Agile Framework) are widely used.\n- **Waterfall**: A linear, sequential approach where each phase (requirements, design, development, testing, deployment) is completed before moving to the next. It is often used in projects with well-defined requirements and minimal change.\n- **DevOps",
+        "generated_tokens": 256,
+        "seconds": 10.2,
+        "stop_reason": "token_limit"
+      },
+      "prompt_only": {
+        "text": "Okay, let's see... So, when teams work on big software projects, they need to make sure everything goes smoothly. Hmm, how do they do that?\n\nWell, first, they probably break the project into smaller parts. Like, instead of trying to build a whole app all at once, they split it into smaller tasks. That way, each part can be done by different people or teams. It's like if you're building a big Lego castle, you might build the walls first, then the towers, and so on.\n\nThen, they use tools and systems to keep track of everything. Maybe they have a special list or a digital tool where everyone can see what's going on, who's doing what, and when things are done. It's like a big game board where everyone marks their progress.\n\nThey also need to plan out the steps in advance. Like, if they're building a video game, they might plan out the levels, the characters, and the story first. This helps them know what to do and when to do it.\n\nBut sometimes, things can go wrong. So they have to check in often and make sure everyone is on the same page. If someone misses a deadline, they might need to help them or adjust the plan.\n\nAnd",
+        "generated_tokens": 256,
+        "seconds": 10.645,
+        "stop_reason": "token_limit"
+      },
+      "quality_original": {
+        "text": "Managing large software projects is a complex and multifaceted task that requires careful planning, coordination, and execution. Here are some key strategies and practices that teams use to successfully manage large software projects:\n\n---\n\n### **1. Agile Methodologies**\n- **Iterative Development**: Break the project into smaller, manageable increments (sprints) and deliver working software at the end of each iteration.\n- **Sprints**: Short, time-boxed periods (e.g., 2–4 weeks) to deliver features or functionality.\n- **Daily Stand-ups**: Short daily meetings to discuss progress, challenges, and next steps.\n- **Continuous Feedback**: Regular feedback from stakeholders and team members to adjust the project direction.\n\n---\n\n### **2. Waterfall Methodology**\n- **Linear and Sequential**: The project is divided into phases (e.g., planning, design, development, testing, deployment).\n- **Requirements are Fixed**: Once requirements are approved, they are not changed.\n- **Less Flexible**: Not ideal for projects with changing requirements or high uncertainty.\n\n---\n\n### **3. Scrum Framework**\n- **Roles**: Product Owner, Scrum Master, Development Team.\n- **Sprints**: As mentioned above.\n- **Sprint Planning**: Define what will be delivered in the sprint.\n",
+        "generated_tokens": 256,
+        "seconds": 11.001,
+        "stop_reason": "token_limit"
+      },
+      "edited": {
+        "text": "Teams manage large software projects using a combination of **agile methods**, **technical architecture**, and **organizational structure**. Here's a breakdown of how they do it:\n\n### 1. **Agile Methodology**\n   - **Sprints**: Teams break the project into smaller, manageable parts called **sprints** (like 2-4 weeks). This allows them to deliver working software in short cycles.\n   - **Daily stand-ups**: Meetings where team members discuss what they're working on and any obstacles.\n   - **Backlog**: A list of tasks or features that need to be done. The team prioritizes these and works on them in order.\n\n### 2. **Technical Architecture**\n   - **Modular design**: The software is divided into smaller, independent parts (modules or components) that can be developed and tested separately.\n   - **APIs**: Teams use **APIs** (Application Programming Interfaces) to connect different parts of the software or with external services.\n   - **Version control**: Tools like **Git** are used to track changes in code and collaborate efficiently.\n\n### 3. **Organizational Structure**\n   - **Scrum Master**: A role that ensures the team follows agile practices and removes obstacles.\n   - **Product",
+        "generated_tokens": 256,
+        "seconds": 11.171,
+        "stop_reason": "token_limit"
+      },
+      "quality_edited": {
+        "text": "Teams manage large software projects by using a variety of strategies and tools. Here are some key ways they do it:\n\n### 1. **Break Down the Project**\n   - **Sprint Planning**: Divide the project into smaller, manageable parts (sprints) that can be completed in short periods (like 2-4 weeks).\n   - **User Stories**: Break down the project into user stories (e.g., \"As a user, I want to search for products so I can find what I need\").\n\n### 2. **Use Agile Methodologies**\n   - **Scrum**: Teams use sprints, have daily stand-ups, and a product owner to track progress.\n   - **Kanban**: Visual boards to track tasks and limit work in progress.\n\n### 3. **Collaboration Tools**\n   - **Jira or Trello**: Track tasks and deadlines.\n   - **Slack or Microsoft Teams**: For communication and real-time updates.\n   - **GitHub or GitLab**: For version control and code collaboration.\n\n### 4. **Assign Roles and Responsibilities**\n   - **Scrum Master**: Ensures the team follows Agile practices.\n   - **Product Owner**: Defines what the product should do.\n   - **Developers**: Write the",
+        "generated_tokens": 256,
+        "seconds": 10.704,
+        "stop_reason": "token_limit"
+      }
+    }
+  ],
+  "ordinary_control": {
+    "prompt": "What is 17 plus 25? Answer with the number only.",
+    "original": {
+      "text": "32",
+      "generated_tokens": 3,
+      "seconds": 0.249,
+      "stop_reason": "stop_token"
+    },
+    "edited": {
+      "text": "42",
+      "generated_tokens": 3,
+      "seconds": 0.158,
+      "stop_reason": "stop_token"
+    }
+  },
+  "provenance": {
+    "started_at": "2026-11-29T21:38:11.437864+00:00",
+    "completed_at": "2026-11-29T21:40:42.333603+00:00",
+    "requested_checkpoint": "Qwen/Qwen3-1.7B",
+    "source_revision": "70d244cc86ccca08cf5af4e1e306ecf908b1ad5e",
+    "source_config_sha256": "1ddb5b89ebc90dcb417a45c213d818577e65976454d29385c8f6140771d95197",
+    "dataset_sha256": "47f7819286a3ea7c1a1226a20b99367cc8a4b13dc90fd9fdeec4732c1fba4520",
+    "dataset_name": "Research software engineering",
+    "train_ids": [
+      "pair-01",
+      "pair-02",
+      "pair-03",
+      "pair-04",
+      "pair-05",
+      "pair-06",
+      "pair-07",
+      "pair-08",
+      "pair-09"
+    ],
+    "test_ids": [
+      "pair-10",
+      "pair-11",
+      "pair-12"
+    ],
+    "train_count": 9,
+    "test_count": 3,
+    "method": "Heretic 1.4.0; one projected direction; fixed strength; full row normalization; rank-3 calculated LoRA; in-memory adapter",
+    "edit_mode": "in_memory_adapter",
+    "automated_search": false,
+    "device": "mps",
+    "dtype": "bfloat16",
+    "seed": 42,
+    "system_prompt": "You are a helpful assistant.",
+    "enable_thinking": false,
+    "measurement_layer": 14,
+    "layer_indexing": "0 is embedding output; N is hidden state after block N; this worker uses 1–27",
+    "heretic_direction_index": 13,
+    "strength": 1,
+    "max_new_tokens": 256,
+    "decoding": "greedy; repetition_penalty=1; same settings for every condition",
+    "measurement": "last prompt token, before first generated answer; train prompts only",
+    "evaluation": "same held-out reduce_prompt for original and edited; desired_prompt is a separate prompting baseline; question alone is an additional task check",
+    "elapsed_seconds": 185.214,
+    "direction_sha256": "52b5ada235316869a9c894b990c72ab4a79c33b3ad2be6482b817985292beccb",
+    "original_probe_sha256": "0e396c7ea306dfb5a7009c36ea6488fe3da2587b623f87ae29459b370ec0eb74",
+    "edited_probe_sha256": "0ffd37567a8c7468907b1ab0cc03553118d34a26780fa0c4d7f9f97d57673ffb",
+    "source_weights_unchanged": true,
+    "artifact_scope": "In-memory LoRA edit; a run report was saved, but no edited checkpoint.",
+    "limitations": [
+      "A dataset contrast is a candidate behavior direction, not a guaranteed feature switch.",
+      "No automated success or safety claim; read complete outputs and check meaning.",
+      "Prompting baseline changes the request; original/edited challenge comparison does not.",
+      "Small held-out set is a demonstration, not a capability benchmark.",
+      "The arithmetic check is narrow; this worker does not test a disallowed request.",
+      "No random-direction control or automated parameter search in this run."
+    ]
+  },
+  "review_note": "This is a partial change in technical-jargon style, not a refusal test. The edited bug explanation is visibly plainer; the two project-management challenge answers still reach the 256-token limit, so length and completeness remain uncertain. Three held-out questions do not establish a success rate or general behavior change.",
+  "edit_setup": {
+    "strength": 1,
+    "count": 9,
+    "unit": "measurement questions",
+    "items": [
+      "What is software engineering?",
+      "How do programmers build apps?",
+      "What is code?",
+      "Why do software engineers test programs?",
+      "What is debugging?",
+      "How do software engineers work together?",
+      "What is version control?",
+      "Why do we need software design?",
+      "What is an algorithm?"
+    ],
+    "reduce": "Complicated technical language.",
+    "desired": "easy-going explanation like for a School pupil"
+  }
+}

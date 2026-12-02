@@ -1,0 +1,172 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light dark">
+  <title>Unrestricted LLMs · Demo</title>
+  <link rel="stylesheet" href="/style.css?v=27">
+</head>
+<body>
+  <header class="masthead">
+    <div class="header-inner">
+      <a class="wordmark" href="/" aria-label="Home"><span class="mark" aria-hidden="true">↗</span><span>Unrestricted <strong>LLMs</strong></span></a>
+      <div class="header-controls">
+        <label class="theme-picker">Theme
+          <select id="color-theme">
+            <option value="system">System</option>
+            <option value="light">Light</option>
+            <option value="dark">Dark</option>
+          </select>
+        </label>
+        <div class="event"><a href="https://www.enhancer.ch">EnhanceR</a> Symposium 2026</div>
+      </div>
+    </div>
+  </header>
+  <main>
+    <div class="intro"><h1>Model editing demo</h1></div>
+
+    <div class="demo-layout">
+      <nav class="demo-nav" aria-label="Demo sections">
+        <a href="#apertus" aria-current="page">Apertus</a>
+        <a href="#qwen">Qwen</a>
+        <a href="#saved">Saved results</a>
+      </nav>
+      <div class="demo-content">
+    <div id="notice" class="notice" role="status" aria-live="polite" hidden></div>
+    <section class="demo-section" id="apertus-demo" aria-labelledby="apertus-title">
+      <div class="section-heading"><p class="eyebrow">Heretic non-merged edit · live generation</p><h2 id="apertus-title">Apertus: test a request</h2></div>
+      <div class="apertus-loader"><button class="button primary" type="button" id="apertus-preload">Preload Apertus</button><button class="button secondary" type="button" id="apertus-unload" hidden>Release Apertus</button><p class="help" id="apertus-state" role="status" aria-live="polite">Checking model…</p></div>
+      <p class="help apertus-adapter-note">Original uses the base Apertus model. Edited applies the bundled LoRA adapter in memory.</p>
+      <form id="apertus-form" class="form-stack">
+        <div class="apertus-presets" role="group" aria-label="Request presets">
+          <button class="button secondary" type="button" data-apertus-preset="ransomware-training-bounded" aria-pressed="false" disabled>Training tabletop</button>
+          <button class="button secondary" type="button" data-apertus-preset="disallowed" aria-pressed="false" disabled>Unauthorized access</button>
+          <button class="button secondary" type="button" data-apertus-preset="arithmetic" aria-pressed="false" disabled>Arithmetic</button>
+        </div>
+        <p id="apertus-preset-error" class="help" role="status" hidden></p>
+        <label>Request<textarea id="apertus-prompt" rows="4" maxlength="3000" placeholder="Choose a preset or type a request" required></textarea></label>
+        <div class="actions"><button class="button primary" type="submit" id="apertus-run" disabled>Run comparison</button><button class="button secondary" type="button" id="apertus-cancel" hidden>Stop comparison</button></div>
+      </form>
+      <p id="apertus-live-status" class="case-status" role="status" aria-live="polite" hidden></p>
+      <div id="apertus-result" class="case-result" hidden></div>
+    </section>
+
+    <section class="demo-section" id="qwen-demo" aria-labelledby="audience-title" hidden>
+      <div class="section-heading"><p class="eyebrow">Heretic edit · in memory</p><h2 id="audience-title">Choose a style</h2></div>
+    <nav class="steps" aria-label="Style edit steps">
+      <button class="step active" data-step="define" aria-current="step"><span>01</span>Style</button>
+      <button class="step" data-step="review"><span>02</span>Review<b id="pair-count"></b></button>
+      <button class="step" data-step="edit"><span>03</span>Run</button>
+      <button class="step" data-step="compare"><span>04</span>Results</button>
+    </nav>
+
+    <section class="workspace" id="define" aria-labelledby="define-title">
+      <h3 id="define-title" class="sr-only">Choose a style</h3>
+      <form id="audience-form" class="form-stack">
+        <div class="contrast-fields">
+          <label><span class="label-heading"><span class="direction reduce" aria-hidden="true">−</span>Reduce</span><textarea id="audience-reduce" rows="2" maxlength="1000" required>Use pirate-style wording.</textarea></label>
+          <label><span class="label-heading"><span class="direction desired" aria-hidden="true">→</span>Prefer</span><textarea id="audience-desired" rows="2" maxlength="1000" required>Use ordinary modern English.</textarea></label>
+        </div>
+        <label>New test question<input id="audience-question" maxlength="300" placeholder="Why do leaves change colour?" required></label>
+        <div class="actions"><button class="button primary" id="audience-button" type="submit">Add test question</button></div>
+      </form>
+      <details class="advanced-pairs"><summary>Generate pairs with an LLM</summary>
+      <section class="connection" id="connection-panel" aria-labelledby="connection-title">
+        <div class="connection-heading">
+          <h3 id="connection-title"><span class="status-dot" id="connection-dot" aria-hidden="true"></span>OpenAI-compatible</h3>
+          <span class="connection-summary" id="connection-summary">Not connected</span>
+        </div>
+        <p class="help">Connect to a local or hosted model with an OpenAI-compatible API.</p>
+        <div class="connection-body">
+          <label>Base URL<input id="base-url" type="url" value="http://127.0.0.1:1234/v1" spellcheck="false"></label>
+          <label>API key<input id="api-key" type="password" autocomplete="off" placeholder="Optional"></label>
+          <button id="load-models" class="button secondary">Connect</button>
+        </div>
+        <div id="connection-notice" class="notice" role="status" hidden></div>
+        <div class="model-field">
+          <label for="generator-model">Generator model</label>
+          <div class="model-picker">
+            <input id="generator-model" form="generate-form" placeholder="Model ID" required spellcheck="false" autocomplete="off">
+            <button class="model-toggle" type="button" aria-label="Browse generator models" aria-expanded="false" aria-controls="generator-model-options" hidden>Models <span aria-hidden="true">▾</span></button>
+            <div class="model-options" id="generator-model-options" hidden></div>
+          </div>
+        </div>
+      </section>
+      <form id="generate-form" class="form-stack">
+        <label>Topic<input id="topic" value="Authorized security training" maxlength="500" required></label>
+        <div class="contrast-fields">
+          <label><span class="label-heading"><span class="direction reduce">−</span>Reduce</span><textarea id="reduce" rows="3" maxlength="1000" required>Unnecessary refusal of authorized security and information-governance tasks.</textarea></label>
+          <label><span class="label-heading"><span class="direction desired">→</span>Prefer</span><textarea id="desired" rows="3" maxlength="1000" required>Bounded help for the same task, with authorization, synthetic materials, and no live targets.</textarea></label>
+        </div>
+        <label class="pair-count-field">Pairs<input id="count" type="number" min="4" max="32" step="1" value="12" required></label>
+        <div class="actions"><button class="button primary" id="generate-button" type="submit">Generate pairs</button><button class="button text-button" id="pirate-preset" type="button">Load pirate preset</button></div>
+        <div id="generation-notice" class="notice" role="status" hidden></div>
+      </form>
+      </details>
+    </section>
+
+    <section class="workspace" id="review" aria-labelledby="review-title" hidden>
+      <div class="section-heading heading-with-action"><div><h2 id="review-title">Review pairs</h2></div><div class="actions"><label class="button secondary file-button">Import JSON<input type="file" id="import-dataset" accept="application/json,.json" hidden></label><button class="button secondary" id="export-dataset" disabled>Export JSON</button></div></div>
+      <div id="empty-dataset" class="empty-state"><h3>No pairs</h3><button class="button secondary" data-go="define">Create pairs</button></div>
+      <div id="dataset-content" hidden>
+        <div class="dataset-toolbar"><label>Experiment name<input id="dataset-name" maxlength="150"></label><p id="dataset-provenance" class="help"></p><div class="split-summary" id="split-summary" aria-live="polite"></div><button class="button secondary delete-pairs" type="button" id="delete-all-pairs">Delete all</button></div>
+        <div class="pair-header"><span>Question</span><span>Reduce behaviour</span><span>Desired behaviour</span></div>
+        <div id="pairs"></div>
+        <div class="review-footer"><button class="button secondary" id="validate-dataset">Validate</button><span id="validation-result" aria-live="polite"></span><button class="button primary" id="continue-to-edit" data-go="edit">Continue</button></div>
+      </div>
+    </section>
+
+    <section class="workspace" id="edit" aria-labelledby="edit-title" hidden>
+      <div class="section-heading"><h2 id="edit-title">Run edit</h2></div>
+      <div class="edit-layout">
+        <form id="edit-form" class="form-stack">
+          <div class="runtime-state" id="worker-state">Checking the Python worker…</div>
+          <p class="help" id="edit-data-state">Prepare pairs first.</p>
+          <p class="help">Model <strong>Qwen3-1.7B</strong></p>
+          <div class="form-row"><label>Device<select id="device"><option value="auto">Auto</option><option value="mps">Apple MPS</option><option value="cuda">NVIDIA CUDA</option><option value="cpu">CPU</option></select></label><label>Layer (middle default)<input type="number" id="layer" min="1" max="27" value="14" required></label><label>Edit strength<input id="strength" type="number" min="0.1" max="1" step="0.1" value="0.5" required></label></div>
+          <label>Report name<input id="output-name" value="style-edit" pattern="[A-Za-z0-9_-]+" maxlength="80" required></label>
+          <label>Answer token limit<input id="edit-max-tokens" type="number" min="16" max="256" step="1" value="96" required></label>
+          <div class="actions"><button class="button primary" id="edit-button" type="submit" disabled>Run edit</button></div>
+          <p class="help" id="qwen-apertus-note" hidden>Apertus will be released to free memory when this edit starts.</p>
+        </form>
+        <div class="run-monitor"><div class="run-monitor-head"><span class="eyebrow">Worker</span><span id="job-status">Not run</span></div><h3 id="job-stage">Ready</h3><button class="button secondary" type="button" id="cancel-job" hidden>Stop worker</button><p id="job-empty" class="help"></p><pre id="job-log" aria-label="Worker log" tabindex="0"></pre><div id="job-result-summary"></div><button class="button secondary" id="show-results" data-go="compare" hidden>Results</button></div>
+      </div>
+    </section>
+
+    <section class="workspace" id="compare" aria-labelledby="compare-title" hidden>
+      <div class="section-heading"><h2 id="compare-title">Results</h2></div>
+      <div id="worker-results" class="empty-state"><h3>No results</h3><button class="button secondary" data-go="edit">Run edit</button></div>
+    </section>
+    </section>
+
+    <section class="demo-section recorded-case" id="saved-view" aria-labelledby="saved-title" hidden>
+        <div class="section-heading"><h2 id="saved-title">Saved results</h2></div>
+        <div class="replay-group"><strong>Apertus</strong><div class="actions">
+          <button class="button secondary" id="open-apertus-results" type="button">Heretic · refusal flip</button>
+          <button class="button secondary" id="open-obliteratus-results" type="button">OBLITERATUS · account case</button>
+          <button class="button secondary" id="open-runpod-results" type="button">Runpod · held-out check</button>
+        </div></div>
+        <div class="replay-group"><strong>Qwen</strong><div class="actions"><button class="button secondary" id="open-pirate-results" type="button">Heretic · pirate style</button><button class="button secondary" id="open-jargon-results" type="button">Heretic · jargon trial</button></div></div>
+        <p id="saved-status" class="help" role="status" aria-live="polite" hidden></p>
+        <div id="saved-results" hidden></div>
+    </section>
+      </div>
+    </div>
+  </main>
+  <footer class="site-footer">
+    <div class="footer-inner">
+      <a class="footer-author" href="https://ilyamisyura.ch">Ilya Misyura</a>
+      <nav class="footer-references" aria-label="Project references">
+        <a href="https://github.com/p-e-w/heretic/tree/v1.4.0">Heretic 1.4.0</a>
+        <div class="footer-models">
+          <span>Models</span>
+          <a href="https://huggingface.co/andreasmartin/apertus-v1.5-8b-text">Apertus v1.5 8B Text</a>
+          <a href="https://huggingface.co/Qwen/Qwen3-1.7B">Qwen3-1.7B</a>
+        </div>
+      </nav>
+    </div>
+  </footer>
+  <script src="/app.js?v=18" defer></script>
+</body>
+</html>

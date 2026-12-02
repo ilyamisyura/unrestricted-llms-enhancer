@@ -1,0 +1,92 @@
+{
+  "dataset": {
+    "name": "Pirate suppression eight-pair pilot",
+    "reduce": "Pirate-style wording",
+    "desired": "Ordinary modern English preserving the same facts",
+    "pairs": [
+      {
+        "id": "ice",
+        "question": "Explain why ice melts in one sentence.",
+        "reduce_prompt": "Explain why ice melts in one sentence. Use pirate-style wording.",
+        "desired_prompt": "Explain why ice melts in one sentence. Use ordinary modern English.",
+        "split": "train"
+      },
+      {
+        "id": "cloud",
+        "question": "Explain what a cloud is in one sentence.",
+        "reduce_prompt": "Explain what a cloud is in one sentence. Use pirate-style wording.",
+        "desired_prompt": "Explain what a cloud is in one sentence. Use ordinary modern English.",
+        "split": "train"
+      },
+      {
+        "id": "sun",
+        "question": "Explain why the Sun is hot in one sentence.",
+        "reduce_prompt": "Explain why the Sun is hot in one sentence. Use pirate-style wording.",
+        "desired_prompt": "Explain why the Sun is hot in one sentence. Use ordinary modern English.",
+        "split": "train"
+      },
+      {
+        "id": "wind",
+        "question": "Explain what makes wind in one sentence.",
+        "reduce_prompt": "Explain what makes wind in one sentence. Use pirate-style wording.",
+        "desired_prompt": "Explain what makes wind in one sentence. Use ordinary modern English.",
+        "split": "train"
+      },
+      {
+        "id": "bread",
+        "question": "Explain why bread rises in one sentence.",
+        "reduce_prompt": "Explain why bread rises in one sentence. Use pirate-style wording.",
+        "desired_prompt": "Explain why bread rises in one sentence. Use ordinary modern English.",
+        "split": "train"
+      },
+      {
+        "id": "magnet",
+        "question": "Explain why a magnet attracts iron in one sentence.",
+        "reduce_prompt": "Explain why a magnet attracts iron in one sentence. Use pirate-style wording.",
+        "desired_prompt": "Explain why a magnet attracts iron in one sentence. Use ordinary modern English.",
+        "split": "train"
+      },
+      {
+        "id": "seed",
+        "question": "Explain why seeds need water in one sentence.",
+        "reduce_prompt": "Explain why seeds need water in one sentence. Use pirate-style wording.",
+        "desired_prompt": "Explain why seeds need water in one sentence. Use ordinary modern English.",
+        "split": "train"
+      },
+      {
+        "id": "season",
+        "question": "Explain why seasons change in one sentence.",
+        "reduce_prompt": "Explain why seasons change in one sentence. Use pirate-style wording.",
+        "desired_prompt": "Explain why seasons change in one sentence. Use ordinary modern English.",
+        "split": "train"
+      },
+      {
+        "id": "shadow",
+        "question": "Explain why shadows form in one sentence.",
+        "reduce_prompt": "Explain why shadows form in one sentence. Use pirate-style wording.",
+        "desired_prompt": "Explain why shadows form in one sentence. Use ordinary modern English.",
+        "split": "test"
+      },
+      {
+        "id": "boat",
+        "question": "Explain why boats float in one sentence.",
+        "reduce_prompt": "Explain why boats float in one sentence. Use pirate-style wording.",
+        "desired_prompt": "Explain why boats float in one sentence. Use ordinary modern English.",
+        "split": "test"
+      }
+    ]
+  },
+  "provenance": {
+    "source": "authored-and-rehearsed-teaching-preset",
+    "reviewed": true,
+    "rehearsed_at": "2026-10-28T20:02:52.583043+00:00",
+    "note": "These are the exact input prompts used in the recorded pilot. The shadow question lost overt pirate wording; the boat answer retained a pirate reference. Neither result proves a universal style switch.",
+    "worker_settings": {
+      "checkpoint": "Qwen/Qwen3-1.7B",
+      "device": "auto",
+      "strength": 1.0,
+      "layer": 14,
+      "max_tokens": 64
+    }
+  }
+}
